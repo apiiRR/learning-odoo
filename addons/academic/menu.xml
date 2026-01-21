@@ -1,0 +1,76 @@
+<odoo>
+    <data>
+        <!-- Action Course -->
+        <record id="action_course_list" model="ir.actions.act_window">
+            <field name="name">Daftar Course</field>
+            <field name="res_model">academic.course</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create course
+                </p>
+
+                <p>Klik tombol create untuk membuat Course baru</p>
+            </field>
+        </record>
+
+        <!-- Action Session List -->
+        <record id="action_session_list" model="ir.actions.act_window">
+            <field name="name">Daftar Session</field>
+            <field name="res_model">academic.session</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create session
+                </p>
+
+                <p>Klik tombol create untuk membuat Session baru</p>
+            </field>
+        </record>
+
+        <!-- Action Attendee List -->
+        <record id="action_attendee_list" model="ir.actions.act_window">
+            <field name="name">Daftar Attendee</field>
+            <field name="res_model">academic.attendee</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create attendee
+                </p>
+
+                <p>Klik tombol create untuk membuat Attendee baru</p>
+            </field>
+        </record>
+
+        <menuitem
+            id="academic_0"
+            name="Academic"
+            sequence="10"/>
+
+        <menuitem
+            id="academic_1"
+            name="Academic"
+            parent="academic_0"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_academic_course"
+            name="Course"
+            parent="academic_1"
+            action="action_course_list"
+            sequence="20"/>
+
+        <menuitem
+            id="menu_academic_session"
+            name="Session"
+            parent="academic_1"
+            action="action_session_list"
+            sequence="30"/>
+
+        <menuitem
+            id="menu_academic_attendee"
+            name="Attendee"
+            parent="academic_1"
+            action="action_attendee_list"
+            sequence="40"/>
+    </data>
+</odoo>
