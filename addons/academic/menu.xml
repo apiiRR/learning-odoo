@@ -41,6 +41,15 @@
             </field>
         </record>
 
+        <!-- Action Instruktur List -->
+        <record id="action_instruktur_list" model="ir.actions.act_window">
+            <field name="name">Daftar Instruktur</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|', ('is_instructor','=', True), ('category_id','=', 'Instruktur')]</field>
+            <field name="context">{"default_is_instructor":"1"}</field>
+        </record>
+
         <menuitem
             id="academic_0"
             name="Academic"
@@ -72,5 +81,12 @@
             parent="academic_1"
             action="action_attendee_list"
             sequence="40"/>
+
+        <menuitem
+            id="menu_academic_instruktur"
+            name="Instruktur"
+            parent="academic_1"
+            action="action_instruktur_list"
+            sequence="50"/>
     </data>
 </odoo>

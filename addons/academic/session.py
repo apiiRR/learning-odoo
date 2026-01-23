@@ -1,4 +1,5 @@
 from odoo import _, api, fields, models, _
+from odoo.exceptions import ValidationError
 
 
 class Session(models.Model):
@@ -21,3 +22,36 @@ class Session(models.Model):
     attendee_ids = fields.One2many(
         comodel_name="academic.attendee", inverse_name="session_id", string="Attendees"
     )
+
+    taken_seats = fields.Float(string="Taken Seats", compute="_calc_taken_seats")
+
+    def _calc_taken_seats(self):
+        for rec in self:
+            if rec.seats > 0:
+                rec.taken_seats = 100.0 * len(rec.attendee_ids) / rec.seats
+            else:
+                rec.taken_seats = 0.0
+
+    @api.onchange("seats", "attendee_ids")
+    def _onchange_(self):
+        for rec in self:
+            if rec.seats > 0:
+                rec.taken_seats = 100.0 * len(rec.attendee_ids) / rec.seats
+            else:
+                rec.taken_seats = 0.0
+
+    @api.constrains("instructor_id", "attendee_ids")
+    def _check_instructor(self):
+        for session in self:
+            # apakah instructor_id ada di salah satu attendee_ids
+            # partner_ids = []
+            # for att in session.attendee_ids:
+            #     partner_ids.append(att.partner_id.id)
+
+            # list comprehension
+            partner_ids = [att.partner_id.id for att in session.attendee_ids]
+            # partner_ids = [3,4,5]
+
+            # jika data tidak valid
+            if session.instructor_id.id in partner_ids:
+                raise ValidationError("Instructor tidak boleh sekalian menjadi peserta")

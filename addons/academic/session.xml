@@ -16,6 +16,7 @@
                     <field name="start_date" />
                     <field name="duration" />
                     <field name="seats" />
+                    <field name="taken_seats" widget="progressbar"/>
                     <field name="active" />
                 </tree>
             </field>
@@ -38,13 +39,14 @@
                     <group>
                         <group>
                             <field name="course_id" />
-                            <field name="instructor_id" />
+                            <field name="instructor_id" domain="['|', ('is_instructor','=', True), ('category_id','=', 'Instruktur')]"/>
                             <field name="start_date" />
                         </group>
 
                         <group>
                             <field name="duration" />
                             <field name="seats" />
+                            <field name="taken_seats" widget="progressbar"/>
                             <field name="active" />
                         </group>
                         
