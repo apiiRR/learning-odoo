@@ -11,3 +11,11 @@ class Attendee(models.Model):
     @api.onchange("partner_id")
     def onchange_partner(self):
         self.name = self.partner_id.id
+
+    _sql_constraints = [
+        (
+            "partner_session_unik",
+            "UNIQUE(session_id, partner_id)",
+            "Multiple attendee detected",
+        )
+    ]

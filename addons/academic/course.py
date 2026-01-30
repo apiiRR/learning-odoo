@@ -14,3 +14,12 @@ class Course(models.Model):
         string="Sessions",
         ondelete="cascade",
     )
+
+    _sql_constraints = [
+        ("check_name_unique", "UNIQUE(name)", "Field name harus unik"),
+        (
+            "check_name_desc",
+            "UNIQUE(name <> description)",
+            "Name dan Description tidak boleh sama",
+        ),
+    ]

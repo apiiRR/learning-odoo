@@ -1,5 +1,6 @@
 from odoo import _, api, fields, models, _
 from odoo.exceptions import ValidationError
+import time
 
 
 class Session(models.Model):
@@ -15,7 +16,9 @@ class Session(models.Model):
         comodel_name="res.partner", string="Instructor", required=True
     )
 
-    start_date = fields.Date(string="Start Date")
+    start_date = fields.Date(
+        string="Start Date", default=lambda self: time.strftime("%Y-%m-%d")
+    )
     duration = fields.Integer(string="Duration")
     seats = fields.Integer(string="Seats")
     active = fields.Boolean(string="Active", default="True")
@@ -55,3 +58,9 @@ class Session(models.Model):
             # jika data tidak valid
             if session.instructor_id.id in partner_ids:
                 raise ValidationError("Instructor tidak boleh sekalian menjadi peserta")
+
+    def copy(self, default=None):
+        self.ensure_one()
+
+        d = dict(default or {}, name=f"Copy of {self.name}")
+        return super(session, self).copy(default=d)
