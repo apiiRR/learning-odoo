@@ -19,3 +19,10 @@ class Attendee(models.Model):
             "Multiple attendee detected",
         )
     ]
+
+    course_id = fields.Many2one(
+        comodel_name="academic.course",
+        string="Course",
+        related="session_id.course_id",
+        store=True,
+    )
