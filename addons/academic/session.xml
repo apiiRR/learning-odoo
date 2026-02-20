@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+    
+        <!-- session tree -->
+        <record id="view_academic_session_tree" model="ir.ui.view">
+            <field name="name">academic.session.tree</field>
+            <field name="model">academic.session</field>
+            <field name="type">tree</field>
+            <field name="priority" eval="8" />
+            <field name="arch" type="xml">
+                <tree string="Session" decoration-success="taken_seats &lt; 50" decoration-warning="taken_seats &gt; 50 and taken_seats &lt; 80" decoration-danger="taken_seats &gt; 80">
+                    <field name="name"/>
+                    <field name="instructor_id" />
+                    <field name="start_date" />
+                    <field name="duration" />
+                    <field name="seats" />
+                    <field name="taken_seats" widget="progressbar"/>
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- session form -->
+        <record id="view_academic_session_form" model="ir.ui.view">
+            <field name="name">academic.session.form</field>
+            <field name="model">academic.session</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Session">
+
+                <header>
+                    <button string="Confirm"
+                            name="action_open"
+                            type="object"
+                            groups="academic.group_academic_user"
+                            />
+
+                    <button string="Mark as Done"
+                            name="action_done"
+                            type="object"
+                            groups="academic.group_academic_manager"
+                            />
+
+                    <button string="Reset to Draft"
+                            name="action_draft"
+                            type="object"
+                            groups="academic.group_academic_manager"
+                            />
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <div class="oe_title">
+                    <label for="name" class="oe_edit_only" string="Session Name" />
+                    <h1>
+                        <field name="name" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                    </h1>
+                </div>
+
+                    <group>
+                        <group>
+                            <field name="course_id" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                            <field name="instructor_id" attrs="{'readonly':[('state', '!=', 'draft')]}" domain="['|', ('is_instructor','=', True), ('category_id','=', 'Instruktur')]"/>
+                            <field name="start_date" attrs="{'readonly':[('state', '!=', 'draft')]}" />
+                            <field name="image_small" attrs="{'readonly':[('state', '!=', 'draft')]}" widget="image" class="oe_avatar"/>
+                        </group>
+
+                        <group>
+                            <field name="duration" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                            <field name="seats" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                            <field name="taken_seats"  widget="progressbar"/>
+                            <field name="active" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                        </group>
+                        
+                    </group>
+
+                    <notebook>
+                        <page string="Attendees">
+                            <field name="attendee_ids" attrs="{'readonly':[('state', '!=', 'draft')]}">
+                                <tree>
+                                    <field name="name" />
+                                    <field name="session_id" />
+                                    <field name="partner_id" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <!-- calendar -->
+        <record id="view_academic_session_calendar" model="ir.ui.view">
+            <field name="name">view_academic_session_calendar</field>
+            <field name="model">academic.session</field>
+            <field name="arch" type="xml">
+                <calendar string="Session" date_start="start_date" color="course_id">
+                    <field name="name" />
+                </calendar>
+            </field>
+        </record>
+
+        <!-- search view -->
+        <record id="search_academic_session_filter" model="ir.ui.view">
+            <field name="name">view_academic_session_filter</field>
+            <field name="model">academic.session</field>
+            <field name="arch" type="xml">
+                <search string="">
+                    <field name="name" />
+                    <field name="instructor_id" />
+
+                    <filter string="Non zero duration" name="non_zero" domain="[('duration', '>', 0)]" />
+
+                    <group name="" string="Group by..">
+                        <filter name="group_by_course" string="Course" domain="[]" context="{'group_by': 'course_id'}" />
+
+                        <filter name="group_by_instructor" string="Instructor" domain="[]" context="{'group_by': 'instructor_id'}" />
+
+                        <filter name="group_by_date" string="Date" domain="[]" context="{'group_by': 'start_date'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <!-- graph view -->
+        <record id="view_academic_session_graph" model="ir.ui.view">
+            <field name="name">view_academic_session_graph</field>
+            <field name="model">academic.session</field>
+            <field name="arch" type="xml">
+                <graph string="Session" type="bar">
+                    <field name="instructor_id" /> <!-- x axis : many2one -->
+                     <!-- y axis : numeric -->
+                </graph>
+            </field>
+        </record>
+
+
+        <!-- kanban view -->
+        <record id="view_academic_session_kanban" model="ir.ui.view">
+            <field name="name">view_academic_session_kanban</field>
+            <field name="model">academic.session</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="course_id">
+                    <field name="id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_vignette">
+                                <div class="oe_kanban_details">
+                                    <img class="oe_kanban_image" t-att-src="kanban_image('academic.session', 'image_small',record.id.raw_value)" alt="logo" />
+                                    <h4>
+                                        <a type="open"><field name="name" /></a>
+                                    </h4>
+                                    <ul>
+                                        <li>Seats: <field name="seats" /></li>
+                                        <li>Taken Seats: <field name="taken_seats" /></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+    
+    </data>
+    
+
+</odoo>
