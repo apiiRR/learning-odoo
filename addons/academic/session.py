@@ -91,7 +91,7 @@ class Session(models.Model):
         view = self.env.ref('create_attendee_form')
         wizard = self.env['academic.create.attendee.wizard'].create({
             'session_id': self.id,
-            'session_ids': [(4,id) for in in self.ids]
+            'session_ids': [(4,id) for id in self.ids]
         })
 
         return {

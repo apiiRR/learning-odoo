@@ -1,7 +1,7 @@
 {
     "name": "Academic Information System v1.0",
     "version": "1.0",
-    "depends": ["base"],
+    "depends": ["base", "board"],
     "author": "Rafi",
     "category": "Education",
     "website": "ptberdikari.co.id",
@@ -15,6 +15,8 @@
         "attendee.xml",
         "partner.xml",
         "wizard/create_attendee.xml",
+        "reports/session.xml",
+        "dashboard.xml",
     ],
     "installable": True,
     "auto_install": False,
